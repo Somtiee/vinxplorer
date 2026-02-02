@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/transactiontable.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/chains/index.ts","./src/chains/polkadot.ts","./src/utils/formatawakencsv.ts"],"version":"5.9.3"}
