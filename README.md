@@ -1,4 +1,4 @@
-VinXplorer
+VINXPLORER!!!
 
 VinXplorer is a focused, multi-chain wallet transaction explorer built to fetch on-chain transaction history and export it into an AwakenTax-compatible CSV format.
 
