@@ -1,216 +1,123 @@
-VINXPLORER!!!
+**VINXPLORER**
 
-VinXplorer is a focused, multi-chain wallet transaction explorer built to fetch on-chain transaction history and export it into an AwakenTax-compatible CSV format.
+VinXplorer is a focused, multi-chain wallet transaction explorer built to fetch on-chain history and export it into an AwakenTax-compatible CSV. It’s designed for one purpose: turning raw blockchain data into clean, tax-ready records—without shortcuts, guesswork, or hidden logic.
 
-The project prioritizes:
+At its core, VinXplorer prioritizes accuracy, strict wallet-and-chain isolation, and full client-side transparency. No chains are mixed. No addresses are merged. What you load is exactly what you export.
 
-✅ Accuracy
+---
 
-✅ Strict wallet + chain isolation
+### What VinXplorer Does Well
 
-✅ Tax-ready exports
+VinXplorer lets you view wallet transactions across multiple chains and export them directly into a CSV that AwakenTax accepts without modification. Each session is locked to a single wallet and a single chain, ensuring the data stays clean and auditable from start to finish.
 
-✅ Client-side transparency
+All processing happens client-side. There’s no backend, no data persistence, and no silent transformations. If a wallet is empty or an API responds unexpectedly, VinXplorer handles it cleanly without breaking the flow.
 
-✅ No mixing of chains or addresses
+The interface is fully responsive on mobile while keeping the desktop UI unchanged.
 
-✨ Key Features
+---
 
-🔍 Multi-chain wallet transaction viewer
+### Supported Blockchains
 
-📄 AwakenTax-compatible CSV exporter
+VinXplorer currently supports six active chains, each queried using the most reliable source available:
 
-🧱 Strict data isolation (one wallet + one chain at a time)
+* Polkadot — Subscan API
+* HydraDX — Subscan API
+* Astar — Subscan API
+* Moonbeam — Etherscan-compatible API
+* Moonriver — Etherscan-compatible API
+* Ronin — Sky Mavis Explorer / Ronin RPC
 
-⚡ Client-side processing (no backend required)
+Each chain is queried independently. Data from one chain can never appear in another.
 
-📱 Fully mobile-responsive (desktop UI remains untouched)
+---
 
-🧼 Clean handling of empty wallets & API edge cases
+### API Providers
 
-⛓️ Supported Chains
+To ensure accuracy and consistency, VinXplorer integrates only with established providers:
 
-VinXplorer currently supports 6 active blockchains:
+* **Subscan Pro API** for Polkadot, HydraDX, and Astar
+* **Etherscan-compatible APIs** for Moonbeam and Moonriver
+* **Ronin Chain (Sky Mavis)** for Ronin transactions, including RON and ERC-20 transfers
 
-Chain	Data Source
-Polkadot	Subscan API
-HydraDX	Subscan API
-Astar	Subscan API
-Moonbeam	Etherscan-compatible API
-Moonriver	Etherscan-compatible API
-Ronin	Ronin Chain (Sky Mavis Explorer / RPC)
+All API keys are stored securely using environment variables and are never exposed in the UI.
 
+---
 
-🔑 API Providers
+### AwakenTax-Compatible CSV Export
 
-VinXplorer integrates with the following trusted data providers:
+The main value of VinXplorer is its CSV export, built specifically to match AwakenTax’s strict import requirements.
 
-Subscan Pro API
-Used for Polkadot, HydraDX, Astar
-🔗 https://pro.subscan.io/api_service
+The process is straightforward:
 
-Etherscan-Compatible APIs
-Used for Moonbeam & Moonriver
+1. Transactions are fetched from the selected chain’s API.
+2. All responses are normalized into a unified internal structure (`TxnRow`).
+3. The data is transformed using the `formatAwakenCsv` utility.
+4. The final CSV is generated client-side using PapaParse.
 
-Ronin Chain (Sky Mavis)
-Used for Ronin (RON & ERC-20 transfers)
-🔗 https://roninchain.com
+The resulting file is ready for AwakenTax—no cleanup required.
 
-API keys are stored securely via environment variables.
+---
 
-📦 CSV Export (AwakenTax Compatible)
+### CSV Rules and Formatting
 
-The core value of VinXplorer is its AwakenTax-ready CSV export.
+VinXplorer follows AwakenTax rules exactly.
 
-🧠 How It Works
+* Dates use local time and are formatted as `MM/DD/YYYY HH:MM:SS`.
+* Fees are only populated for sent transactions.
+* Zero values are exported as blank cells, never as `0`.
+* All numeric values are exported as absolute values.
+* Transactions are tagged as Receive, Send, Swap, or Contract Interaction.
 
-Fetch
+The CSV formatting logic lives in `src/utils/formatAwakenCsv.ts`, while chain configuration and fetch logic are defined in `src/chains/index.ts`.
 
-Raw transactions are fetched from chain-specific APIs.
+---
 
-Normalize
+### Data Isolation Guarantee
 
-All chain responses are normalized into a unified internal structure:
+VinXplorer never mixes data—by design.
 
-TxnRow
+* No cross-wallet leakage
+* No cross-chain contamination
+* No merging of previous searches
 
+Transactions load only after clicking **Load Data**. Editing the input field does not affect existing results. A new search fully replaces the old one, and CSV exports always reflect only the currently loaded wallet and chain.
 
-Format
+---
 
-The formatAwakenCsv utility transforms normalized data into a strict CSV layout required by AwakenTax.
+### Mobile Behavior
 
-Export
+The desktop layout is intentionally locked and unchanged. On mobile devices, the UI adapts without hiding or restructuring data:
 
-CSV is generated client-side using papaparse.
+* Inputs stack vertically
+* Buttons expand to full width
+* The transaction table scrolls horizontally
+* No columns are hidden or converted into cards
 
-📄 CSV Rules & Behavior
+You see the same data—just laid out sensibly for smaller screens.
 
-The exported CSV follows AwakenTax requirements exactly:
+---
 
-Columns
-Date
-Received Quantity
-Received Currency
-Sent Quantity
-Sent Currency
-Fee Amount
-Fee Currency
-Transaction Hash
-Notes
-Tag
+### Tech Stack
 
-Formatting Rules
+VinXplorer is built with a lean, modern stack:
 
-🕒 Date
+* React with TypeScript
+* Vite
+* Tailwind CSS
+* PapaParse for CSV generation
+* Native Fetch API
 
-Local time
+No backend. No unnecessary dependencies.
 
-Format: MM/DD/YYYY HH:MM:SS
+---
 
-💸 Fees
+### Project Philosophy
 
-Only populated for Sent transactions
+VinXplorer is intentionally not bloated, not opinionated, and not backend-dependent. It exists to do one thing extremely well: convert raw blockchain transactions into clean, tax-ready CSVs.
 
-🔢 Zero Values
+Simple, correct, and auditable beats complex every time.
 
-Converted to blank cells
+---
 
-Never exported as 0
-
-➕ Absolute Values
-
-Negative amounts are converted to positive values
-
-🏷️ Tags
-
-Receive
-
-Send
-
-Swap
-
-Contract Interaction
-
-🧩 Code Reference
-
-CSV formatting logic lives here:
-
-src/utils/formatAwakenCsv.ts
-
-
-Chain configuration and fetchers:
-
-src/chains/index.ts
-
-🛡️ Data Isolation Guarantee
-
-VinXplorer never mixes data:
-
-❌ No cross-wallet leakage
-
-❌ No cross-chain contamination
-
-❌ No merging of previous searches
-
-Rules:
-
-Transactions load only after clicking “Load Data”
-
-Editing the input field does not wipe existing results
-
-New searches replace old data entirely
-
-CSV export includes only the currently loaded wallet + chain
-
-📱 Mobile Responsiveness
-
-Desktop UI is locked and untouched
-
-Mobile layout:
-
-Inputs stack vertically
-
-Buttons expand to full width
-
-Transaction table scrolls horizontally
-
-No columns hidden
-
-No card conversion
-
-🧰 Tech Stack
-
-React + TypeScript
-
-Vite
-
-Tailwind CSS
-
-PapaParse (CSV generation)
-
-Native Fetch API
-
-🎯 Project Philosophy
-
-VinXplorer is intentionally:
-
-Not bloated
-
-Not opinionated
-
-Not backend-dependent
-
-It exists to do one thing extremely well:
-
-Convert raw blockchain transactions into clean, tax-ready CSVs.
-
-👨‍💻 Built By
-
-Vincent
+**Built by Vincent**
 For AwakenTax
-
-“Simple, correct, and auditable beats complex every time.”
-
-
-
-Just tell me 👍
