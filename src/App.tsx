@@ -250,7 +250,6 @@ function App() {
             key={`${loadedChain}-${loadedAddress}`}
             transactions={transactions} 
             isLoading={isLoading} 
-            chain={loadedChain}
           />
         </div>
       </div>

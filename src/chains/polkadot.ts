@@ -1,5 +1,5 @@
 import { TxnRow } from '../types';
-import { ChainConfig } from './types';
+import { ChainConfig, ChainKey } from './types';
 
 const SUBSCAN_API_KEY = (import.meta.env.VITE_SUBSCAN_API_KEY as string) || '';
 
