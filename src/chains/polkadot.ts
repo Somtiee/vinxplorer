@@ -137,7 +137,7 @@ const fetchPolkadotTransactions = async (address: string): Promise<TxnRow[]> => 
       blockNumber: t.block_num,
       notes: isSent ? `To: ${t.to}` : `From: ${t.from}`,
       tag: isSent ? 'Send' : 'Receive',
-      chain: 'polkadot',
+      chain: 'polkadot' as ChainKey,
     };
   });
   

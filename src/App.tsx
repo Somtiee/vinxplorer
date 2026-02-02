@@ -36,7 +36,7 @@ function App() {
 
   // Update favicon based on theme
   useEffect(() => {
-    const link = document.querySelector("link[rel~='icon']")
+    const link = document.querySelector("link[rel~='icon']") as HTMLLinkElement | null
     if (link) {
       link.href = isDark ? '/light-logo.png' : '/dark-logo.png'
       link.removeAttribute('media')

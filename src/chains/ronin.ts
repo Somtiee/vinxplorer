@@ -301,19 +301,7 @@ const fetchRoninTransactions = async (address: string): Promise<TxnRow[]> => {
 
   // Convert Map to Array and Finalize
   const results = Array.from(txMap.values())
-    .filter(row => {
-      // Filter out rows with no value transfer AND no fee?
-      // Actually, we want to see all relevant txs.
-      // But if it's just an approval (value 0, no token transfer), we should show it if we have fee?
-      // User said "Fetch Normal... and ERC20...".
-      // If a Normal Tx has 0 value and no token transfer, it's likely a contract interaction (Vote, Approve).
-      // If we want to hide "noise", we might filter.
-      // But "Transaction count should closely match Ronin explorer". Explorer shows everything.
-      // So we keep it.
-      return true;
-    })
     .map(row => {
-      const isSent = row.from?.toLowerCase() === address.toLowerCase();
       // Generate Note/Tag
       let notes = row.notes;
       let tag = row.tag;

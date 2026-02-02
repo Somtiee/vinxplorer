@@ -6,10 +6,9 @@ import { TransactionModal } from './components/TransactionModal';
 interface TransactionTableProps {
   transactions: TxnRow[];
   isLoading: boolean;
-  chain?: string;
 }
 
-export function TransactionTable({ transactions, isLoading, chain }: TransactionTableProps) {
+export function TransactionTable({ transactions, isLoading }: TransactionTableProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [selectedTx, setSelectedTx] = useState<TxnRow | null>(null);
