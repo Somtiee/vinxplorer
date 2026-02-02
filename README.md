@@ -1,50 +1,216 @@
-# React + TypeScript + Vite
+VinXplorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+VinXplorer is a focused, multi-chain wallet transaction explorer built to fetch on-chain transaction history and export it into an AwakenTax-compatible CSV format.
 
-Currently, two official plugins are available:
+The project prioritizes:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+✅ Accuracy
 
-## Expanding the ESLint configuration
+✅ Strict wallet + chain isolation
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+✅ Tax-ready exports
 
-- Configure the top-level `parserOptions` property like this:
+✅ Client-side transparency
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+✅ No mixing of chains or addresses
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+✨ Key Features
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+🔍 Multi-chain wallet transaction viewer
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+📄 AwakenTax-compatible CSV exporter
+
+🧱 Strict data isolation (one wallet + one chain at a time)
+
+⚡ Client-side processing (no backend required)
+
+📱 Fully mobile-responsive (desktop UI remains untouched)
+
+🧼 Clean handling of empty wallets & API edge cases
+
+⛓️ Supported Chains
+
+VinXplorer currently supports 6 active blockchains:
+
+Chain	Data Source
+Polkadot	Subscan API
+HydraDX	Subscan API
+Astar	Subscan API
+Moonbeam	Etherscan-compatible API
+Moonriver	Etherscan-compatible API
+Ronin	Ronin Chain (Sky Mavis Explorer / RPC)
+
+
+🔑 API Providers
+
+VinXplorer integrates with the following trusted data providers:
+
+Subscan Pro API
+Used for Polkadot, HydraDX, Astar
+🔗 https://pro.subscan.io/api_service
+
+Etherscan-Compatible APIs
+Used for Moonbeam & Moonriver
+
+Ronin Chain (Sky Mavis)
+Used for Ronin (RON & ERC-20 transfers)
+🔗 https://roninchain.com
+
+API keys are stored securely via environment variables.
+
+📦 CSV Export (AwakenTax Compatible)
+
+The core value of VinXplorer is its AwakenTax-ready CSV export.
+
+🧠 How It Works
+
+Fetch
+
+Raw transactions are fetched from chain-specific APIs.
+
+Normalize
+
+All chain responses are normalized into a unified internal structure:
+
+TxnRow
+
+
+Format
+
+The formatAwakenCsv utility transforms normalized data into a strict CSV layout required by AwakenTax.
+
+Export
+
+CSV is generated client-side using papaparse.
+
+📄 CSV Rules & Behavior
+
+The exported CSV follows AwakenTax requirements exactly:
+
+Columns
+Date
+Received Quantity
+Received Currency
+Sent Quantity
+Sent Currency
+Fee Amount
+Fee Currency
+Transaction Hash
+Notes
+Tag
+
+Formatting Rules
+
+🕒 Date
+
+Local time
+
+Format: MM/DD/YYYY HH:MM:SS
+
+💸 Fees
+
+Only populated for Sent transactions
+
+🔢 Zero Values
+
+Converted to blank cells
+
+Never exported as 0
+
+➕ Absolute Values
+
+Negative amounts are converted to positive values
+
+🏷️ Tags
+
+Receive
+
+Send
+
+Swap
+
+Contract Interaction
+
+🧩 Code Reference
+
+CSV formatting logic lives here:
+
+src/utils/formatAwakenCsv.ts
+
+
+Chain configuration and fetchers:
+
+src/chains/index.ts
+
+🛡️ Data Isolation Guarantee
+
+VinXplorer never mixes data:
+
+❌ No cross-wallet leakage
+
+❌ No cross-chain contamination
+
+❌ No merging of previous searches
+
+Rules:
+
+Transactions load only after clicking “Load Data”
+
+Editing the input field does not wipe existing results
+
+New searches replace old data entirely
+
+CSV export includes only the currently loaded wallet + chain
+
+📱 Mobile Responsiveness
+
+Desktop UI is locked and untouched
+
+Mobile layout:
+
+Inputs stack vertically
+
+Buttons expand to full width
+
+Transaction table scrolls horizontally
+
+No columns hidden
+
+No card conversion
+
+🧰 Tech Stack
+
+React + TypeScript
+
+Vite
+
+Tailwind CSS
+
+PapaParse (CSV generation)
+
+Native Fetch API
+
+🎯 Project Philosophy
+
+VinXplorer is intentionally:
+
+Not bloated
+
+Not opinionated
+
+Not backend-dependent
+
+It exists to do one thing extremely well:
+
+Convert raw blockchain transactions into clean, tax-ready CSVs.
+
+👨‍💻 Built By
+
+Vincent
+For AwakenTax
+
+“Simple, correct, and auditable beats complex every time.”
+
+
+
+Just tell me 👍
